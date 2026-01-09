@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknofest 2026 Başvuru Formu</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #d32f2f; margin-bottom: 25px; }
+        label { font-weight: 600; display: block; margin-top: 15px; color: #333; }
+        input, textarea, select { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        input:focus, textarea:focus, select:focus { border-color: #d32f2f; outline: none; }
+        button { width: 100%; background-color: #d32f2f; color: white; padding: 14px; border: none; margin-top: 25px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.3s; }
+        button:hover { background-color: #b71c1c; }
+        button:disabled { background-color: #e57373; cursor: not-allowed; }
+        #status { margin-top: 20px; text-align: center; font-weight: bold; min-height: 24px; }
+        .note { font-size: 12px; color: #666; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Teknofest 2026 Lise Proje Başvurusu</h2>
+    <form id="basvuruFormu">
+        <label>Proje Alanı / Yarışma Kategorisi</label>
+        <select name="proje_alani" required>
+            <option value="">Lütfen bir kategori seçiniz...</option>
+            <option value="2026 Biyoteknoloji İnovasyon Yarışması">2026 Biyoteknoloji İnovasyon Yarışması</option>
+            <option value="2026 Havacılıkta Yapay Zeka Yarışması">2026 Havacılıkta Yapay Zeka Yarışması</option>
+            <option value="2026 İnsanlık Yararına Teknolojiler Yarışması - Lise Seviyesi">2026 İnsanlık Yararına Teknolojiler Yarışması - Lise Seviyesi</option>
+            <option value="2026 İnsansız Hava Aracı Yarışmaları">2026 İnsansız Hava Aracı Yarışmaları</option>
+            <option value="2026 İnsansız Su Altı Sistemleri Yarışması">2026 İnsansız Su Altı Sistemleri Yarışması</option>
+            <option value="2026 Pardus Hata Yakalama ve Öneri Yarışması">2026 Pardus Hata Yakalama ve Öneri Yarışması</option>
+            <option value="2026 Robotaksi-Binek Otonom Araç Yarışması">2026 Robotaksi-Binek Otonom Araç Yarışması</option>
+            <option value="2026 Roket Yarışması">2026 Roket Yarışması</option>
+            <option value="2026 Sağlıkta Yapay Zeka Yarışması">2026 Sağlıkta Yapay Zeka Yarışması</option>
+            <option value="2026 Savaşan İHA Yarışması">2026 Savaşan İHA Yarışması</option>
+            <option value="2026 Tarım Teknolojileri Yarışması">2026 Tarım Teknolojileri Yarışması</option>
+            <option value="2026 TEKNOFEST Robolig Yarışması">2026 TEKNOFEST Robolig Yarışması</option>
+        </select>
+
+        <label>Takım Adı</label>
+        <input type="text" name="takim_adi" placeholder="Örn: Göktürk Havacılık" required>
+
+        <label>Takım Üyeleri (Ad Soyad)</label>
+        <textarea name="takim_uyeleri" placeholder="Her satıra bir üye ismini yazınız..." rows="3" required></textarea>
+        <div class="note">* Lütfen tüm üyeleri eksiksiz giriniz.</div>
+
+        <label>Proje Başlığı</label>
+        <input type="text" name="proje_basligi" placeholder="Projenizin adı" required>
+
+        <label>Proje Özeti</label>
+        <textarea name="proje_ozeti" placeholder="Projenizi, amacını ve yöntemini kısaca anlatınız..." rows="5" required></textarea>
+
+        <button type="submit" id="gonderBtn">Başvuruyu Gönder</button>
+    </form>
+    <div id="status"></div>
+</div>
+
+<script>
+    // Sizin verdiğiniz çalışan URL buraya eklendi
+    const scriptURL = 'https://script.google.com/macros/s/AKfycby5s8bNK75kEli1CuF5dPls52bLy2ErDKtktQQNrf8l6TcBmIQNq0i2fID2efP6PJw4/exec';
+    
+    const form = document.forms['basvuruFormu'];
+    const statusDiv = document.getElementById('status');
+    const btn = document.getElementById('gonderBtn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      
+      // Butonu kilitle ve kullanıcıya bilgi ver
+      btn.disabled = true;
+      btn.innerText = "Gönderiliyor, lütfen bekleyin...";
+      statusDiv.innerHTML = ""; // Önceki mesajları temizle
+      
+      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => {
+            statusDiv.innerHTML = "<span style='color: #2e7d32; font-size: 18px;'>✅ Başvurunuz başarıyla sisteme kaydedildi!</span>";
+            btn.innerText = "Gönderildi";
+            form.reset(); // Formu temizle
+            
+            // 5 saniye sonra butonu tekrar aktif et
+            setTimeout(() => { 
+                btn.disabled = false; 
+                btn.innerText = "Başvuruyu Gönder"; 
+                statusDiv.innerHTML = ""; 
+            }, 5000);
+        })
+        .catch(error => {
+            statusDiv.innerHTML = "<span style='color: #c62828;'>⚠️ Bir hata oluştu! Lütfen internet bağlantınızı kontrol edip tekrar deneyin.</span>";
+            console.error('Error!', error.message);
+            btn.disabled = false;
+            btn.innerText = "Başvuruyu Gönder";
+        });
+    });
+</script>
+
+</body>
+</html>
